@@ -1,0 +1,41 @@
+@startuml
+skinparam defaultFontSize 16
+skinparam classFontSize 16
+
+class Bien {
+  - code : String
+  - adresse : String
+  - loyer : double
+}
+
+class Locataire {
+  - nom : String
+}
+
+class Contrat {
+  - bien : Bien
+  - locataire : Locataire
+  - dateDebut : LocalDate
+  - paiements : List<Paiement>
+  + enregistrerPaiement(date : LocalDate, montant : double)
+  + totalPaye() : double
+  + getPaiements() : List<Paiement>
+}
+
+class Paiement {
+  - date : LocalDate
+  - montant : double
+  + getDate() : LocalDate
+  + getMontant() : double
+}
+
+class Quittance {
+  + {static} generer(c : Contrat, p : Paiement) : String
+}
+
+Contrat "0..*" --> "1" Bien : porte sur
+Contrat "0..*" --> "1" Locataire : signé par
+Contrat "1" *-- "0..*" Paiement : contient
+Quittance ..> Contrat
+Quittance ..> Paiement
+@enduml

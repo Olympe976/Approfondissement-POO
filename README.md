@@ -11,6 +11,7 @@ Dépôt regroupant mes TP du cours de **Programmation Orientée Objet (POO)** en
 | [TP2.1](TP2.1/) | Gestion des étudiants | Classes `Etudiant` et `Promotion` : ajout, recherche par matricule, moyenne générale. |
 | [TP2.2](TP2.2/) | Gestion de la hiérarchie de formes et d'employés | Paie d'employés (Manager, Vendeur, Stagiaire, Directeur) et aire de formes géométriques. |
 | [TP2.3](TP2.3/) | Gestion des paiements et des formes | Classe abstraite `Forme` (Cercle, Rectangle, Triangle) et interface `Payable` (Facture, Loyer, Abonnement), tri par `Comparator`. |
+| [TP2.4](TP2.4/) | Gestion des contrats de location | Relations entre classes : association `Contrat` / `Bien` / `Locataire`, composition des paiements, dépendance `Quittance`. |
 | [Exercices/exo28](Exercices/exo28/) | Conception de la hiérarchie d'un système | Biens immobiliers (Appartement, Villa) dont le calcul des charges est redéfini. |
 
 ## Prérequis

@@ -1,0 +1,29 @@
+@startuml
+skinparam defaultFontSize 14
+skinparam classFontSize 14
+
+class Enseignant {
+  - nom : String
+  - cours : List<Cours>
+  + affecter(c : Cours)
+}
+
+class Cours {
+  - intitule : String
+  - enseignant : Enseignant
+}
+
+class Promotion {
+  - nom : String
+  - etudiants : List<Etudiant>
+  + inscrire(e : Etudiant)
+}
+
+class Etudiant {
+  - matricule : String
+  - nom : String
+}
+
+Enseignant "0..1" --- "0..*" Cours : donne
+Promotion "0..*" o--- "0..*" Etudiant : regroupe
+@enduml

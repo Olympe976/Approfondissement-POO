@@ -1,0 +1,100 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class Abonnement {
+  + Abonnement(int): 
+  - nombreMois: int
+  - PRIX_MENSUEL: double
+  + montantHT(): double
+}
+class Cercle {
+  + Cercle(double): 
+  - rayon: double
+  + aire(): double
+  + perimetre(): double
+}
+class Colis {
+  + Colis(): 
+  + main(String[]): void
+  + montant(): double
+}
+class ComparateurAire {
+  + ComparateurAire(): 
+  + compare(Forme, Forme): int
+}
+class Demo {
+  + Demo(): 
+  + main(String[]): void
+  ~ formePlusGrande(List<Forme>): Forme
+}
+class Facture {
+  + Facture(double): 
+  - montant: double
+  + montantHT(): double
+}
+class Forme {
+  # Forme(String): 
+  - nom: String
+  + perimetre(): double
+  + aire(): double
+  + description(): String
+}
+class Loyer {
+  + Loyer(double): 
+  - mensuel: double
+  + montantTTC(): double
+  + montantHT(): double
+  + compareTo(Loyer): int
+}
+interface Payable << interface >> {
+  + TAUX_TVA: double
+  + montantTTC(): double
+  + formater(double): String
+  + montantHT(): double
+}
+interface Payable << interface >> {
+  + montant(): double
+}
+class Periode {
+  + Periode(LocalDateTime, LocalDateTime): 
+  - debut: LocalDateTime
+  - fin: LocalDateTime
+  + getDebut(): LocalDateTime
+  + toString(): String
+  + getFin(): LocalDateTime
+}
+class Rectangle {
+  + Rectangle(double, double): 
+  - largeur: double
+  - hauteur: double
+  + perimetre(): double
+  + aire(): double
+}
+interface Reservable << interface >> {
+  + reserver(Periode): boolean
+  + estLibre(Periode): boolean
+}
+interface Taxable << interface >> {
+  + montant(): double
+}
+class Triangle {
+  + Triangle(double, double, double): 
+  - a: double
+  - b: double
+  - c: double
+  + aire(): double
+  + perimetre(): double
+}
+
+Abonnement       -[#008200,dashed]-^  Payable         
+Cercle           -[#000082,plain]-^  Forme           
+Colis            -[#008200,dashed]-^  Payable         
+Colis            -[#008200,dashed]-^  Taxable         
+Facture          -[#008200,dashed]-^  Payable         
+Loyer            -[#008200,dashed]-^  Payable         
+Rectangle        -[#000082,plain]-^  Forme           
+Triangle         -[#000082,plain]-^  Forme           
+@enduml
