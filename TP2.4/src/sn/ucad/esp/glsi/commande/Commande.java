@@ -37,15 +37,25 @@ public class Commande {
         return this.numero;
     }
 
-    public List<String> getLignes() {
-        List<String> d = new ArrayList<>();
-        for(LigneCommande l : lignes){
-            d.add(l.getProduit() + " x" + l.getQuantite());
-        }
-        return Collections.unmodifiableList(d);
+    public List<LigneCommande> getLignes() {
+//        List<String> d = new ArrayList<>();
+//        for(LigneCommande l : lignes){
+//            d.add(l.getProduit() + " x" + l.getQuantite());
+//        }
+        return Collections.unmodifiableList(lignes);
+        //return Collections.unmodifiableList(d);
     }
 
-    private static class LigneCommande{
+    @Override
+    public String toString(){
+        String chaine = "Commande " + this.getNumero();
+        for(LigneCommande l : lignes){
+            chaine += "\n\t" + l.toString();
+        }
+        return chaine;
+    }
+
+    public static class LigneCommande{
         private final String produit;
         private final int quantite;
         private final double prix;
@@ -66,6 +76,11 @@ public class Commande {
 
         double montant(){
             return this.quantite * this.prix;
+        }
+
+        @Override
+        public String toString(){
+            return "Produit :" + this.produit + "\tQuantite: " + this.quantite + "\tPrix: " + this.prix;
         }
     }
 }

@@ -49,7 +49,8 @@ public class Demo {
 
         // Tri des formes par aire croissante
         List<Forme> formesTriees = new ArrayList<>(formes);
-        Collections.sort(formesTriees, new ComparateurAire());
+        //Collections.sort(formesTriees, new ComparateurAire());
+        Collections.sort(formesTriees);
 
         System.out.println("Formes triées par aire croissante :");
         for (Forme f : formesTriees)

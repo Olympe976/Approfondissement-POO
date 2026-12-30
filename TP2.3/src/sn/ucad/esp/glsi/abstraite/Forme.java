@@ -1,6 +1,6 @@
 package sn.ucad.esp.glsi.abstraite;
 
-public abstract class Forme {
+public abstract class Forme implements Comparable<Forme> {
     private final String nom;
 
     protected Forme(String nom) {
@@ -12,5 +12,10 @@ public abstract class Forme {
 
     public String description() {
         return String.format("%s : aire = %.2f, perimetre = %.2f", nom, aire(), perimetre());
+    }
+
+    @Override
+    public int compareTo(Forme f){
+        return Double.compare(this.aire(), f.aire());
     }
 }

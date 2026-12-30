@@ -1,9 +1,9 @@
 package sn.ucad.esp.glsi.location;
 
 public class Bien {
-    private final String code;
-    private final String adresse;
-    private final double loyer;
+    private String code;
+    private String adresse;
+    private double loyer;
 
     public Bien(String code, String adresse, double loyer){
         if(code == null || code.isBlank())
@@ -11,7 +11,7 @@ public class Bien {
         if(adresse == null || adresse.isBlank())
             throw new IllegalArgumentException("Adresse invalide");
         if(loyer <= 0)
-            throw new IllegalArgumentException("Loyer invalide");
+            throw new IllegalArgumentException("Loyer invalide. Le loyer doit etre supérieur à 0");
 
         this.adresse = adresse;
         this.code = code;

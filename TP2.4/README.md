@@ -30,11 +30,13 @@ Diagramme de l'activité Enseignant, Cours et Promotion :
 Sortie de `DemoLocation` :
 
 ```
-Bien : B001 : Liberté 6, Dakar (250000.0 FCFA/mois)
-Locataire : Awa Diop
-Nombre de paiements : 2
-Total payé : 500000.0
-
+Contrat: 
+	dateDebut = 2026-01-01
+	bien = B001 : Liberté 6, Dakar (250000.0 FCFA/mois)
+	locataire = Awa Diop
+	totalPaye = 500000.0
+	Paiement: date : 2026-01-05, montant = 250000.0
+	Paiement: date : 2026-02-05, montant = 250000.0
 QUITTANCE DE LOYER
 Locataire : Awa Diop
 Bien : Liberté 6, Dakar

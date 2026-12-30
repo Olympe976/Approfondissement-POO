@@ -5,8 +5,8 @@ public class Triangle extends Forme{
 
     public Triangle(double a, double b, double c){
         if (a <= 0 || b <= 0 || c <= 0 ||
-                a + b <= c || a + c <= b || b + c <= a) // Pour un triangle, la somme des longuers de deux côtés doit etre supérieure à celle du troisième
-            throw new IllegalArgumentException("Longueurs des côtés invalides");
+                a + b <= c || a + c <= b || b + c <= a) // Pour un triangle, la somme des longueurs de deux côtés doit etre supérieure à celle du troisième
+            throw new IllegalArgumentException("Longueurs des côtés invalides! La somme de la longueur de deux des côtés doit être plus grande que celle de la troisième");
 
         super("Triangle");
         this.a = a;
@@ -22,7 +22,8 @@ public class Triangle extends Forme{
     @Override
     public double aire(){
         // Formule du Héron : aire = ✓[s(s-a)(s-b)(s-c)] avec s le demi périmètre
-        double s = (a + b + c) / 2;
+        //double s = (a + b + c) / 2;
+        double s = perimetre() / 2;
         return Math.sqrt(s * (s-a) * (s-b) * (s-c));
     }
 }

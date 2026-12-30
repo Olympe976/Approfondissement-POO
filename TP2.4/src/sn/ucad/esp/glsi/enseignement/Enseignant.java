@@ -16,6 +16,19 @@ public class Enseignant {
             c.setEnseignant(this);
         }
     }
+    // Modifier un enseignant, c'est le desaffecter puis reaffecter le nouvel enseignant
+    public void reaffecter(Cours c){
+        desaffecter(c);
+
+        this.affecter(c);
+
+    }
+    public void desaffecter(Cours c){
+        if(!(c.getEnseignant() == null)){
+            Enseignant ancien = c.getEnseignant();
+            ancien.cours.remove(c);
+        }
+    }
 
     public List<Cours> getCours() {
         return Collections.unmodifiableList(cours);

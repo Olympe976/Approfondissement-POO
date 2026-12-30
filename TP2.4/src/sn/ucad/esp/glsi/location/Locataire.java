@@ -1,11 +1,11 @@
 package sn.ucad.esp.glsi.location;
 
 public class Locataire {
-    private final String nom;
+    private String nom;
 
     public Locataire(String nom){
         if(nom == null || nom.isBlank())
-            throw new IllegalArgumentException("Nom invalide");
+            throw new IllegalArgumentException("Nom invalide: le nom ne doit pas être une chaine vide");
 
         this.nom = nom;
     }

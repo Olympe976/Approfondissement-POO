@@ -6,7 +6,7 @@ public class Abonnement implements Payable{
 
     public Abonnement(int nombreMois){
         if(nombreMois <= 0 )
-            throw new IllegalArgumentException("Nombre de mois invalide");
+            throw new IllegalArgumentException("Nombre de mois invalide! Le nombre de mois doit être strictement supérieur à 0");
 
         this.nombreMois = nombreMois;
     }

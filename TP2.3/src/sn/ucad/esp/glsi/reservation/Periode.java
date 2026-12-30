@@ -8,7 +8,7 @@ public class Periode {
 
     public Periode(LocalDateTime debut, LocalDateTime fin) {
         if (debut == null || fin == null || !debut.isBefore(fin))
-            throw new IllegalArgumentException("Période invalide");
+            throw new IllegalArgumentException("Période invalide! La date de début doit venir avant celle de fin");
         this.debut = debut;
         this.fin = fin;
     }

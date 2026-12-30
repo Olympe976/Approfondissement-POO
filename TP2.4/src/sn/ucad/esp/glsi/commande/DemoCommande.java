@@ -7,10 +7,8 @@ public class DemoCommande {
         c.ajouter("Stylo", 5, 500);
 
         // Affichage de la commande
-        System.out.println("Commande " + c.getNumero());
-        for(String l : c.getLignes())
-            System.out.println(" " + l);
-        System.out.println(" Total : " + c.total());
+        System.out.println(c);
+
 
         // Test d'une ligne avec quantite <= 0
         try{

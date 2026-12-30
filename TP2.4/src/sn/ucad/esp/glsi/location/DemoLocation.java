@@ -14,11 +14,13 @@ public class DemoLocation {
         contrat.enregistrerPaiement(LocalDate.of(2026, 1, 5), 250000);
         contrat.enregistrerPaiement(LocalDate.of(2026, 2, 5), 250000);
 
-        System.out.println("Bien : " + contrat.getBien());
-        System.out.println("Locataire : " + contrat.getLocataire());
-        System.out.println("Nombre de paiements : " + contrat.getPaiements().size());
-        System.out.println("Total payé : " + contrat.totalPaye());
-        System.out.println();
+//        System.out.println("Bien : " + contrat.getBien());
+//        System.out.println("Locataire : " + contrat.getLocataire());
+//        System.out.println("Nombre de paiements : " + contrat.getPaiements().size());
+//        System.out.println("Total payé : " + contrat.totalPaye());
+//        System.out.println();
+
+        System.out.println(contrat);
 
         // Dépendance : génération d'une quittance pour le 2e paiement
         Paiement p = contrat.getPaiements().get(1);

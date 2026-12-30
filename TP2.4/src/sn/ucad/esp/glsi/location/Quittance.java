@@ -6,7 +6,7 @@ public class Quittance {
 
     public static String generer(Contrat c, Paiement p) {
         if (c == null || p == null)
-            throw new IllegalArgumentException("Contrat ou paiement manquant");
+            throw new IllegalArgumentException("Contrat ou paiement manquant ou nul");
         if (!c.getPaiements().contains(p))
             throw new IllegalArgumentException("Ce paiement n'appartient pas à ce contrat");
 

@@ -34,7 +34,7 @@ class Quittance {
 }
 
 Contrat "0..*" --> "1" Bien : porte sur
-Contrat "0..*" --> "1" Locataire : signé par
+Contrat "0..*" --* "1" Locataire : signé par
 Contrat "1" *-- "0..*" Paiement : contient
 Quittance ..> Contrat
 Quittance ..> Paiement

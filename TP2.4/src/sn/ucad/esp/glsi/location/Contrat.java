@@ -12,12 +12,12 @@ public class Contrat {
     private final List<Paiement> paiements = new ArrayList<>();
 
     public Contrat(LocalDate dateDebut, Bien b, Locataire l){
-        if(dateDebut == null)
-            throw new IllegalArgumentException("Date invalide");
+        if(dateDebut == null || dateDebut.isAfter(LocalDate.now()))
+            throw new IllegalArgumentException("Date invalide: la date ne doit pas être nulle ou postérieure à la date d'aujourd'hui");
         if(b == null)
-            throw new IllegalArgumentException("Bien invalide");
+            throw new IllegalArgumentException("Bien invalide: le bien ne doit pas être nul");
         if(l == null)
-            throw new IllegalArgumentException("Locataire invalide");
+            throw new IllegalArgumentException("Locataire invalide: le locataire ne doit pas être nul");
 
         this.dateDebut = dateDebut;
         this.bien = b;
@@ -37,10 +37,10 @@ public class Contrat {
     }
 
     public void enregistrerPaiement(LocalDate date, double montant){
-        if(date == null)
-            throw new IllegalArgumentException("Date invalide");
+        if(date == null || date.isAfter(LocalDate.now()))
+            throw new IllegalArgumentException("Date invalide: la date ne doit pas être nulle ou postérieure à la date d'aujourd'hui");
         if(montant <= 0)
-            throw new IllegalArgumentException("Montant invalide");
+            throw new IllegalArgumentException("Montant invalide: le montant doit être strictement supérieur à 0");
 
         this.paiements.add(new Paiement(date,montant));
     }
@@ -55,6 +55,18 @@ public class Contrat {
             t += p.getMontant();
         }
         return t;
+    }
+
+    @Override
+    public String toString() {
+        String chaine = "Contrat: \n\tdateDebut = " + this.dateDebut
+                + "\n\tbien = " + this.bien
+                + "\n\tlocataire = " + this.locataire
+                + "\n\ttotalPaye = " + this.totalPaye();
+        for (Paiement p : paiements) {
+            chaine += "\n\t" + p.toString();
+        }
+        return chaine;
     }
 
     public static class Paiement{
@@ -72,6 +84,12 @@ public class Contrat {
 
         public LocalDate getDate() {
             return date;
+        }
+
+        @Override
+        public String toString() {
+            return "Paiement: " + "date : " + date + ", montant = " + montant;
+
         }
     }
 }
